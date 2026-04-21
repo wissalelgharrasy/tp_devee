@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices JavaScript - Manipulation du DOM</title>9
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .exercice-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            overflow: hidden; /* Pour contenir les éléments flottants */
+        }
+        .objectif-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        .methode-box {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .zone-reponse {
+            border: 1px dashed #ccc;
+            padding: 15px;
+            background-color: #fafafa;
+        }
+        button {
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+            margin-right: 5px;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #f0f0f0;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Classes spécifiques pour les exercices */
+        .color-item { margin: 5px 0; padding: 2px; }
+        .red-item { color: red; }
+        .green-item { color: green; }
+        .blue-item { color: blue; }
+
+        .color-box {
+            width: 100px;
+            height: 100px;
+            float: left;
+            margin-right: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #box-red { background-color: red; }
+        #box-green { background-color: green; }
+        #box-blue { background-color: blue; }
+        #box-yellow { background-color: yellow; }
+
+        #todo-list { list-style: none; padding: 0; margin-top: 15px; }
+        #todo-list li { background: #eee; margin-bottom: 5px; padding: 8px; border-radius: 4px; display: flex; justify-content: space-between; }
+        #todo-list li button.delete-btn { background-color: #ffcccb; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; }
+
+        .counter-display { font-size: 2em; font-weight: bold; margin-bottom: 10px; }
+        .pos { color: green; }
+        .neg { color: red; }
+        .zero { color: black; }
+
+        .tab-btn { background-color: #f1f1f1; color: black; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px 4px 0 0; border: 1px solid #ccc; border-bottom: none; }
+        .tab-btn.active { background-color: #2e7d32; color: white; border-color: #2e7d32; }
+        .tab-content { display: none; padding: 15px; border: 1px solid #ccc; background-color: white; border-top: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Exercices JavaScript - Manipulation du DOM</h1>
+
+    <div class="exercice-card">
+        <h2>Exercice 1 : Changer le texte d'un élément</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Créer une fonction qui change le texte du paragraphe ci-dessous.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, innerText</p>
+        </div>
+        <div class="zone-reponse">
+            <p id="paragraphe1">Texte original</p>
+            <button id="btn-change-texte">Changer le texte</button>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 2 : Changer la couleur d'un élément</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Créer une fonction qui change la couleur du titre.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, style.color</p>
+        </div>
+        <div class="zone-reponse">
+            <h3 id="titre2">Je suis un titre</h3>
+            <button class="btn-color" data-color="red">Rouge</button>
+            <button class="btn-color" data-color="green">Vert</button>
+            <button class="btn-color" data-color="blue">Bleu</button>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 3 : Ajouter du HTML</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Ajouter du contenu HTML dans un div.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, innerHTML</p>
+        </div>
+        <div class="zone-reponse">
+            <div id="conteneur3"></div>
+            <button id="btn-add-html">Ajouter du contenu</button>
+            <button id="btn-clear-html">Effacer</button>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 4 : Ajouter et enlever des classes</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Manipuler les classes CSS d'un élément.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, classList.add(), classList.remove()</p>
+        </div>
+        <div class="zone-reponse">
+            <p id="paragraphe4">Je suis un paragraphe normal</p>
+            <button id="btn-add-style">Ajouter style</button>
+            <button id="btn-remove-style">Enlever style</button>
+            <button id="btn-toggle-style">Basculer style</button>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 5 : Modifier plusieurs éléments</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Sélectionner et modifier tous les éléments d'une classe.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelectorAll, boucle for</p>
+        </div>
+        <div class="zone-reponse">
+            <ul>
+                <li class="color-item">Item 1</li>
+                <li class="color-item">Item 2</li>
+                <li class="color-item">Item 3</li>
+                <li class="color-item">Item 4</li>
+            </ul>
+            <button id="btn-color-all">Colorier tous</button>
+            <button id="btn-reset-all">Réinitialiser</button>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 6 : Créer un sélecteur de couleur</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Créer des boîtes colorées qui changent le fond de la page.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, querySelectorAll, style, classList</p>
+        </div>
+        <div class="zone-reponse">
+            <div class="color-box" id="box-red" data-bg="red"></div>
+            <div class="color-box" id="box-green" data-bg="green"></div>
+            <div class="color-box" id="box-blue" data-bg="blue"></div>
+            <div class="color-box" id="box-yellow" data-bg="yellow"></div>
+            <br style="clear:both;">
+            <button id="btn-reset-bg" style="margin-top: 15px;">Réinitialiser</button>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 8 : Liste TODO</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Créer une liste TODO simple.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, innerHTML, value</p>
+        </div>
+        <div class="zone-reponse">
+            <input type="text" id="todo-input" placeholder="Nouvelle tâche">
+            <button id="btn-add-todo">Ajouter</button>
+            <button id="btn-clear-all-todo">Tout effacer</button>
+            <ul id="todo-list"></ul>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 9 : Compteur avec conditions</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Créer un compteur qui change de style selon la valeur.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, innerText, classList, conditions</p>
+        </div>
+        <div class="zone-reponse">
+            <div id="counter-display" class="counter-display zero">0</div>
+            <button id="btn-increment">+1</button>
+            <button id="btn-decrement">-1</button>
+            <button id="btn-reset-counter">Reset</button>
+            <p style="margin-top: 10px; font-style: italic;">Rouge si négatif, vert si positif, noir si zéro</p>
+        </div>
+    </div>
+
+    <div class="exercice-card">
+        <h2>Exercice 10 : Afficher/Masquer des éléments (Onglets)</h2>
+        <div class="objectif-box">
+            <p><strong>Objectif :</strong> Créer un système d'onglets simple.</p>
+            <p class="methode-box">Méthodes à utiliser : querySelector, querySelectorAll, classList</p>
+        </div>
+        <div class="zone-reponse">
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="tab1">Onglet 1</button>
+                <button class="tab-btn" data-tab="tab2">Onglet 2</button>
+                <button class="tab-btn" data-tab="tab3">Onglet 3</button>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <h3>Contenu de l'onglet 1</h3>
+                <p>Lorem ipsum dolor sit amet.</p>
+            </div>
+            <div id="tab2" class="tab-content">
+                <h3>Contenu de l'onglet 2</h3>
+                <p>Consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+            </div>
+            <div id="tab3" class="tab-content">
+                <h3>Contenu de l'onglet 3</h3>
+                <p>Ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- Exercice 1 : Changer le texte ---
+    const p1 = document.querySelector('#paragraphe1');
+    const btnChangeTexte = document.querySelector('#btn-change-texte');
+
+    btnChangeTexte.addEventListener('click', () => {
+        p1.innerText = 'Le texte a été changé !';
+    });
+
+    // --- Exercice 2 : Changer la couleur ---
+    const titre2 = document.querySelector('#titre2');
+    const btnColors = document.querySelectorAll('.btn-color');
+
+    btnColors.forEach(btn => {
+        btn.addEventListener('click', (event) => {
+            const color = event.target.dataset.color;
+            titre2.style.color = color;
+        });
+    });
+
+    // --- Exercice 3 : Ajouter du HTML ---
+    const conteneur3 = document.querySelector('#conteneur3');
+    const btnAddHtml = document.querySelector('#btn-add-html');
+    const btnClearHtml = document.querySelector('#btn-clear-html');
+
+    btnAddHtml.addEventListener('click', () => {
+        conteneur3.innerHTML += '<p><strong>Nouveau contenu HTML</strong> ajouté !</p>';
+    });
+
+    btnClearHtml.addEventListener('click', () => {
+        conteneur3.innerHTML = '';
+    });
+
+    // --- Exercice 4 : Ajouter et enlever des classes ---
+    const p4 = document.querySelector('#paragraphe4');
+    const btnAddStyle = document.querySelector('#btn-add-style');
+    const btnRemoveStyle = document.querySelector('#btn-remove-style');
+    const btnToggleStyle = document.querySelector('#btn-toggle-style');
+
+    btnAddStyle.addEventListener('click', () => {
+        p4.classList.add('green-item', 'color-item'); // Utilisation de classes de l'Ex 2
+    });
+
+    btnRemoveStyle.addEventListener('click', () => {
+        p4.classList.remove('green-item', 'color-item');
+    });
+
+    btnToggleStyle.addEventListener('click', () => {
+        p4.classList.toggle('red-item'); // Bascule avec une autre classe
+    });
+
+    // --- Exercice 5 : Modifier plusieurs éléments ---
+    const colorItems = document.querySelectorAll('.color-item');
+    const btnColorAll = document.querySelector('#btn-color-all');
+    const btnResetAll = document.querySelector('#btn-reset-all');
+
+    btnColorAll.addEventListener('click', () => {
+        // Boucle for classique
+        for (let i = 0; i < colorItems.length; i++) {
+            colorItems[i].style.color = 'orange';
+        }
+    });
+
+    btnResetAll.addEventListener('click', () => {
+        colorItems.forEach(item => {
+            item.style.color = 'black';
+        });
+    });
+
+    // --- Exercice 6 : Sélecteur de couleur ---
+    const colorBoxes = document.querySelectorAll('.color-box');
+    const btnResetBg = document.querySelector('#btn-reset-bg');
+
+    colorBoxes.forEach(box => {
+        box.addEventListener('click', (event) => {
+            const bgColor = event.target.dataset.bg;
+            document.body.style.backgroundColor = bgColor;
+        });
+    });
+
+    btnResetBg.addEventListener('click', () => {
+        document.body.style.backgroundColor = '#f4f4f4'; // Couleur de fond initiale
+    });
+
+    // --- Exercice 8 : Liste TODO ---
+    const todoInput = document.querySelector('#todo-input');
+    const btnAddTodo = document.querySelector('#btn-add-todo');
+    const btnClearAllTodo = document.querySelector('#btn-clear-all-todo');
+    const todoList = document.querySelector('#todo-list');
+
+    btnAddTodo.addEventListener('click', () => {
+        const taskText = todoInput.value;
+        if (taskText === "") {
+            alert("Veuillez saisir une tâche.");
+            return;
+        }
+        
+        // Création de l'élément li et du bouton de suppression via innerHTML
+        todoList.innerHTML += `<li>${taskText} <button class="delete-btn">X</button></li>`;
+        
+        todoInput.value = ""; // Vider l'input
+
+        // Ajout de l'événement de suppression sur le nouveau bouton
+        // (Méthode simple pour cet exercice, l'utilisation de target sur la liste est plus performante)
+        const deleteButtons = todoList.querySelectorAll('.delete-btn');
+        deleteButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.target.parentElement.remove();
+            });
+        });
+    });
+
+    btnClearAllTodo.addEventListener('click', () => {
+        todoList.innerHTML = '';
+    });
+
+    // --- Exercice 9 : Compteur avec conditions ---
+    const counterDisplay = document.querySelector('#counter-display');
+    const btnIncrement = document.querySelector('#btn-increment');
+    const btnDecrement = document.querySelector('#btn-decrement');
+    const btnResetCounter = document.querySelector('#btn-reset-counter');
+    let counterValue = 0;
+
+    function updateCounter() {
+        counterDisplay.innerText = counterValue;
+        
+        // Conditions pour les classes CSS
+        counterDisplay.classList.remove('pos', 'neg', 'zero'); // Nettoyer
+        if (counterValue > 0) {
+            counterDisplay.classList.add('pos');
+        } else if (counterValue < 0) {
+            counterDisplay.classList.add('neg');
+        } else {
+            counterDisplay.classList.add('zero');
+        }
+    }
+
+    btnIncrement.addEventListener('click', () => {
+        counterValue++;
+        updateCounter();
+    });
+
+    btnDecrement.addEventListener('click', () => {
+        counterValue--;
+        updateCounter();
+    });
+
+    btnResetCounter.addEventListener('click', () => {
+        counterValue = 0;
+        updateCounter();
+    });
+
+    updateCounter(); // Initialiser l'affichage
+
+    // --- Exercice 10 : Onglets ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', (event) => {
+            const tabId = event.target.dataset.tab;
+
+            // Retirer 'active' de tous les boutons et contenus
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+
+            // Ajouter 'active' au bouton cliqué et à son contenu correspondant
+            event.target.classList.add('active');
+            document.querySelector(`#${tabId}`).classList.add('active');
+        });
+    });
+
+</script>
+
+</body>
+</html>
